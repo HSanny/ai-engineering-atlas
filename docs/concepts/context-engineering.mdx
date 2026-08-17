@@ -1,0 +1,48 @@
+---
+title: Context Engineering
+---
+
+# Context Engineering
+
+**Status:** Published · **Maturity:** Evolving · **Primary area:** Context Engineering
+
+## What it is
+
+Context engineering is the design of all model-visible information and state supplied for a task: instructions, retrieved evidence, tool descriptions, examples, memory, conversation state, and output constraints.
+
+## What it does / why it matters
+
+It turns a capable general model into a situated system. Poor context creates ambiguity, distraction, stale state, security exposure, and unnecessary cost even when the underlying model is strong.
+
+## Where it fits
+
+It surrounds prompts but is broader than prompt wording. It connects RAG, memory, tools, agents, evaluation, privacy, and inference economics.
+
+## Theory
+
+A finite context window is a constrained communication channel. Selection should maximize task-relevant information while controlling contradiction, ordering effects, trust boundaries, and token cost.
+
+## Example
+
+For an incident assistant, include the current service, trusted runbook excerpts, recent telemetry, available read-only tools, escalation policy, and a structured response schema—not the entire company wiki.
+
+## Code
+
+```ts
+const context = assemble({instructions, evidence, state, tools, schema});
+const response = await model.generate(context);
+```
+
+The assembly policy is the important artifact; concatenation is only its final mechanism.
+
+## Real production example
+
+Teams often build a context pipeline with source trust labels, token budgets, deduplication, freshness checks, per-tenant authorization, and traces showing exactly which context influenced each response.
+
+## Related concepts
+
+Prompt Design, Context Selection, Context Compression, Structured Outputs, Memory Retrieval, Tool Schemas, and Prompt Injection Defense.
+
+## Further reading
+
+- Research on in-context learning, long-context behavior, prompt injection, and retrieval-grounded generation.

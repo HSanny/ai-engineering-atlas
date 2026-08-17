@@ -1,0 +1,25 @@
+---
+title: Typed Edge Schema
+---
+
+# Typed Edge Schema
+
+An edge is a directed, uniquely identified assertion between existing concept IDs. Supported types are:
+
+| Type | Reading direction |
+|---|---|
+| `requires` | source depends on target |
+| `part-of` | source is a constituent of target |
+| `implements` | source realizes target |
+| `uses` | source employs target |
+| `produces` | source commonly yields target |
+| `evaluates` | source measures target |
+| `monitors` | source observes target over time |
+| `mitigates` | source reduces risk/effect of target |
+| `contrasts-with` | source is usefully compared with target |
+| `extends` | source generalizes or builds on target |
+| `often-combined-with` | source and target commonly appear together |
+| `applies-to` | source is relevant to target context |
+| `influences` | source materially affects target |
+
+Edges may carry a short description, evidence links, review status, and introduction version. Use the most specific defensible edge; do not add edges merely because two concepts are broadly related.

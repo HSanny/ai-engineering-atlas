@@ -1,0 +1,26 @@
+---
+title: Node Metadata Schema
+---
+
+# Node Metadata Schema
+
+Every concept node includes:
+
+| Field | Required | Meaning |
+|---|---:|---|
+| `id` | yes | Stable, kebab-case identity |
+| `title` | yes | Current display name |
+| `summary` | yes | One-sentence scope boundary |
+| `branch` | yes | Primary top-level navigation home |
+| `area` | yes | Primary capability area |
+| `kind` | yes | Area, concept, method, system, practice, metric, or tool pattern |
+| `status` | yes | Editorial content status |
+| `maturity` | yes | Knowledge/technology maturity |
+| `tags` | yes | Search and filtering facets |
+| `aliases` | no | Previous or alternative names |
+| `domainMarkers` | no | Domain overlays requiring special treatment |
+| `article` | no | MDX route for developed content |
+| `introduced` | no | Atlas version that introduced the node |
+| `updated` | no | Last substantive review date |
+
+Metadata must describe the concept rather than one vendor implementation. Tool- or product-specific detail belongs in examples unless it merits a durable node.

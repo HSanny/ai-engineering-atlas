@@ -1,0 +1,46 @@
+---
+title: Agent Evaluation
+---
+
+# Agent Evaluation
+
+**Status:** Published · **Maturity:** Evolving · **Primary area:** Evaluation
+
+## What it is
+
+Agent evaluation measures goal-directed systems whose behavior unfolds across multiple decisions, tool calls, observations, and recovery attempts.
+
+## What it does / why it matters
+
+Final-answer accuracy hides whether an agent was safe, efficient, reproducible, or merely lucky. Evaluation exposes trajectory quality and operational risk.
+
+## Where it fits
+
+It connects system evaluation with agent loops, tool use, reliability, safety, observability, and domain-specific acceptance criteria.
+
+## Theory
+
+An agent run is a trajectory through states, actions, observations, and costs. Useful evaluation combines outcome metrics with constraint violations, tool correctness, recovery, latency, token/compute cost, and variance across repeated trials.
+
+## Example
+
+A coding agent may pass tests yet modify unrelated files. Outcome success and change-scope compliance must therefore be separate metrics.
+
+## Code
+
+```python
+score = outcome_score(run) - cost_weight * run.cost
+assert not run.policy_violations
+```
+
+## Real production example
+
+A release gate replays versioned tasks inside isolated environments, runs each task multiple times, retains traces and artifacts, compares against a baseline, and requires human review for novel failure classes.
+
+## Related concepts
+
+AI Agents, Golden Datasets, Human Evaluation, LLM-as-a-Judge, Online Evaluation, Metamorphic Testing, Sandboxing, and Agent Loops.
+
+## Further reading
+
+- Agent benchmark literature and established software testing guidance should be used together; neither alone covers system behavior.

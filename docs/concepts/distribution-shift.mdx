@@ -1,0 +1,51 @@
+---
+title: Distribution Shift
+description: When the data distribution encountered by a system differs from the distribution used to build or validate it.
+---
+
+# Distribution Shift
+
+**Status:** Published · **Maturity:** Established · **Primary area:** Statistics
+
+## What it is
+
+Distribution shift is a change between the joint data-generating distribution used during development and the one encountered later. It includes changes in inputs, labels, relationships, prevalence, selection, and operating context.
+
+## What it does / why it matters
+
+A model can remain technically unchanged while its decisions degrade because the world, measurement process, users, or policy changed. Shift turns a one-time validation result into an expiring claim.
+
+## Where it fits
+
+It connects statistics to domain engineering, monitoring, evaluation, data pipelines, and retraining decisions. Data drift and concept drift are useful subtypes, but neither alone captures every production change.
+
+## Theory
+
+Let training observations follow `P_train(X, Y)` and operating observations follow `P_operating(X, Y)`. Shift exists when those distributions differ. Covariate shift changes `P(X)` while preserving `P(Y|X)`; concept shift changes the conditional relationship itself. Those categories are analytical assumptions, not facts inferred from feature dashboards alone.
+
+## Example
+
+A demand model trained during stable weather is deployed during a severe drought. Sensor ranges, intervention policy, and the relationship between consumption and context all change.
+
+## Code
+
+```python
+from scipy.stats import ks_2samp
+
+statistic, p_value = ks_2samp(reference_values, current_values)
+```
+
+A test can flag changed samples; it cannot establish operational impact without outcome and domain evidence.
+
+## Real production example
+
+A mature monitoring design combines input checks, delayed outcome quality, segment metrics, policy-change annotations, and an escalation path. A detected change triggers investigation before automatic retraining, because retraining on corrupted or policy-biased labels can amplify failure.
+
+## Related concepts
+
+[Knowledge graph](/graph) relationships include Data Drift, Concept Drift, Sampling Bias, Model Monitoring, Continuous Training, and Domain Shift.
+
+## Further reading
+
+- Moreno-Torres et al., “A unifying view on dataset shift in classification” (2012).
+- Quiñonero-Candela et al., *Dataset Shift in Machine Learning* (2009).

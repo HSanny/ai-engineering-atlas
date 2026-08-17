@@ -1,0 +1,35 @@
+import type {BranchId} from './schema';
+
+export interface CapabilityArea { id: string; title: string; branch: BranchId; description: string; }
+
+export const areas: CapabilityArea[] = [
+  {id:'software-engineering',title:'Software Engineering',branch:'engineering-foundations',description:'Practices for building maintainable AI-enabled software.'},
+  {id:'systems-engineering',title:'Systems Engineering',branch:'engineering-foundations',description:'Architecture, interfaces, constraints, and system behavior.'},
+  {id:'data-engineering',title:'Data Engineering',branch:'engineering-foundations',description:'Reliable acquisition, transformation, quality, and delivery of data.'},
+  {id:'infrastructure',title:'Infrastructure',branch:'engineering-foundations',description:'Compute, networking, storage, security, and platforms.'},
+  {id:'mathematics',title:'Mathematics',branch:'analytical-foundations',description:'Mathematical language and structures used across AI.'},
+  {id:'probability',title:'Probability',branch:'analytical-foundations',description:'Reasoning under uncertainty.'},
+  {id:'statistics',title:'Statistics',branch:'analytical-foundations',description:'Inference, estimation, uncertainty, and study design.'},
+  {id:'data-analysis',title:'Data Analysis',branch:'analytical-foundations',description:'Exploration, diagnosis, visualization, and interpretation.'},
+  {id:'experimentation',title:'Experimentation',branch:'analytical-foundations',description:'Causal learning through controlled interventions.'},
+  {id:'classical-ml',title:'Classical Machine Learning',branch:'machine-learning',description:'Established supervised and unsupervised learning methods.'},
+  {id:'deep-learning',title:'Deep Learning',branch:'machine-learning',description:'Representation learning with neural networks.'},
+  {id:'reinforcement-learning',title:'Reinforcement Learning',branch:'machine-learning',description:'Sequential decision-making from feedback.'},
+  {id:'foundation-models',title:'Foundation Models & Multimodal AI',branch:'machine-learning',description:'Large pretrained and multimodal model families.'},
+  {id:'rag',title:'Retrieval-Augmented Generation',branch:'ai-systems-engineering',description:'Grounding generation in retrieved evidence.'},
+  {id:'context-engineering',title:'Context Engineering',branch:'ai-systems-engineering',description:'Constructing model-visible state and instructions.'},
+  {id:'agent-engineering',title:'Agent Engineering',branch:'ai-systems-engineering',description:'Goal-directed model systems that act through tools.'},
+  {id:'memory',title:'Memory',branch:'ai-systems-engineering',description:'Persisting and retrieving state across interactions.'},
+  {id:'tool-use',title:'Tool Use',branch:'ai-systems-engineering',description:'Safe, reliable interaction with external capabilities.'},
+  {id:'evaluation',title:'Evaluation',branch:'ai-systems-engineering',description:'Measuring model and system quality.'},
+  {id:'reliability',title:'Reliability',branch:'ai-systems-engineering',description:'Predictable behavior under expected and adverse conditions.'},
+  {id:'safety',title:'Safety',branch:'ai-systems-engineering',description:'Preventing harmful, insecure, or misaligned behavior.'},
+  {id:'mlops',title:'MLOps',branch:'production-ai',description:'Operational lifecycle for models and AI systems.'},
+  {id:'serving',title:'Serving & Inference',branch:'production-ai',description:'Delivering model outputs under production constraints.'},
+  {id:'monitoring',title:'Monitoring',branch:'production-ai',description:'Detecting changes and failures from defined signals.'},
+  {id:'observability',title:'Observability',branch:'production-ai',description:'Explaining system behavior from telemetry.'},
+  {id:'distributed-computing',title:'Distributed Computing',branch:'production-ai',description:'Coordinating computation across machines.'},
+  {id:'optimization',title:'Optimization',branch:'production-ai',description:'Improving cost, speed, quality, and resource use.'},
+  {id:'domain-engineering',title:'Domain Engineering',branch:'domain-engineering',description:'Encoding domain reality, measurements, constraints, and decisions.'},
+  {id:'frontier-agents',title:'Frontier Agent Systems',branch:'frontier',description:'Emerging patterns for capable, long-running agents.'},
+];

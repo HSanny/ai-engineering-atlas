@@ -1,0 +1,49 @@
+---
+title: Observability
+---
+
+# Observability
+
+**Status:** Published · **Maturity:** Evolving · **Primary area:** Observability
+
+## What it is
+
+Observability is the ability to explain a system's internal behavior from emitted telemetry and retained artifacts.
+
+## What it does / why it matters
+
+Monitoring tells teams that a known condition occurred; observability helps investigate conditions that were not fully anticipated. AI systems need both because failures cross data, models, prompts, retrieval, tools, infrastructure, and users.
+
+## Where it fits
+
+It underpins production operations, evaluation, reliability, safety investigations, and cost optimization.
+
+## Theory
+
+Logs, metrics, traces, events, and artifacts are complementary projections of execution. Correlation identifiers and semantic conventions let investigators reconstruct causality across components.
+
+## Example
+
+A slow RAG answer can be decomposed into query transformation, retrieval, reranking, model queue time, generation, and external tool latency.
+
+## Code
+
+```python
+with tracer.start_as_current_span("retrieve") as span:
+    span.set_attribute("index.version", index_version)
+    documents = retrieve(query)
+```
+
+Do not record sensitive prompts or retrieved text without an explicit data policy.
+
+## Real production example
+
+An incident workflow links a user-visible request to model version, prompt/template version, index version, tool calls, token usage, safety outcomes, and feedback while applying sampling and redaction.
+
+## Related concepts
+
+Logging, Metrics, Distributed Tracing, LLM Tracing, Telemetry Design, Root Cause Analysis, Model Monitoring, and Privacy-Preserving ML.
+
+## Further reading
+
+- OpenTelemetry specifications and production distributed-systems literature.

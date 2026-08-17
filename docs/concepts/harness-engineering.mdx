@@ -1,0 +1,49 @@
+---
+title: Harness Engineering
+---
+
+# Harness Engineering
+
+**Status:** Published · **Maturity:** Frontier · **Primary area:** Frontier Agent Systems
+
+## What it is
+
+Harness engineering designs the execution environment, feedback loops, tools, constraints, and verification around an AI agent so it can perform work reliably.
+
+## What it does / why it matters
+
+Agent capability depends heavily on what the surrounding system makes observable, actionable, recoverable, and verifiable. The harness often determines whether model intelligence becomes useful engineering work.
+
+## Where it fits
+
+It connects coding agents, tool use, sandboxes, testing, context engineering, observability, reliability, and human approval controls.
+
+## Theory
+
+A harness shapes the agent's action space and feedback quality. It should expose high-signal state, constrain irreversible actions, make errors legible, support iteration, and independently verify completion.
+
+## Example
+
+A coding harness supplies repository instructions, search and patch tools, isolated command execution, test feedback, diff inspection, and approval boundaries for external actions.
+
+## Code
+
+```ts
+while (!done && budget.remaining()) {
+  const action = await agent.next(observation);
+  observation = await harness.executeChecked(action);
+  done = verifier.accepts(observation.artifacts);
+}
+```
+
+## Real production example
+
+A production harness isolates workspaces, limits credentials, records tool calls, validates target paths, runs tests, detects unrelated changes, and escalates deployment or destructive operations to a human.
+
+## Related concepts
+
+Coding Agents, Agent Loops, Sandboxing, Testing Strategy, Tool Error Recovery, Observability, Long-Running Agents, and Human-in-the-Loop.
+
+## Further reading
+
+- Research and engineering reports on coding agents, tool-using agents, software testing, and secure sandbox design. Treat vendor-specific performance claims as time-sensitive.

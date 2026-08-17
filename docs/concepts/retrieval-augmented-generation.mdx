@@ -1,0 +1,48 @@
+---
+title: Retrieval-Augmented Generation
+---
+
+# Retrieval-Augmented Generation
+
+**Status:** Published · **Maturity:** Evolving · **Primary area:** RAG
+
+## What it is
+
+Retrieval-augmented generation (RAG) retrieves external evidence at request time and places selected evidence in a generative model's context.
+
+## What it does / why it matters
+
+RAG can improve factual grounding, freshness, traceability, and private-knowledge access without encoding every fact in model parameters. It also introduces retrieval, authorization, ranking, and citation failure modes.
+
+## Where it fits
+
+RAG spans ingestion, indexing, search, context engineering, generation, evaluation, security, and observability. It is a system pattern, not merely a vector database.
+
+## Theory
+
+Given query `q`, a retriever selects candidate passages `D_q`; a ranker may reorder them; a generator estimates an answer conditioned on `q` and selected context. End-to-end quality is bounded by corpus coverage, retrieval recall, evidence selection, and the generator's faithful use of evidence.
+
+## Example
+
+A maintenance assistant retrieves equipment manuals filtered by product version and user authorization, reranks passages, then generates an answer with citations.
+
+## Code
+
+```python
+candidates = retriever.search(query, filters={"model": asset.model})
+context = reranker.top_k(query, candidates, k=5)
+answer = generator.answer(query=query, context=context, cite=True)
+```
+
+## Real production example
+
+A production pipeline versions parsers and indexes, enforces document-level access before retrieval, logs passage IDs, evaluates retrieval separately from answer quality, and provides an abstention path when evidence is missing.
+
+## Related concepts
+
+Document Ingestion, Chunking, Vector Search, Hybrid Search, Reranking, Retrieval Evaluation, Grounded Generation, Citation Generation, and Context Engineering.
+
+## Further reading
+
+- Lewis et al., “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks” (2020).
+- Karpukhin et al., “Dense Passage Retrieval for Open-Domain Question Answering” (2020).

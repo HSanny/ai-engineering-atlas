@@ -1,0 +1,9 @@
+node_modules
+.docusaurus
+build
+.cache
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*
+outputs/
+work/

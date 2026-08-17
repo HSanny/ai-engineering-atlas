@@ -1,0 +1,22 @@
+---
+title: Ontology
+---
+
+# Ontology
+
+The atlas has four layers:
+
+1. **Branches** are durable navigation perspectives.
+2. **Areas** group concepts for editorial ownership.
+3. **Concept nodes** are stable units of knowledge with canonical IDs.
+4. **Typed edges** express meaning across the hierarchy.
+
+The registry in `data/concepts.ts` is canonical. MDX is a developed presentation of a node, not a second inventory. Each node has one primary branch and area, while any number of graph relationships may connect it elsewhere.
+
+### Identity rules
+
+- IDs are lowercase kebab-case and remain stable after publication.
+- A rename changes the title, not the ID; the former name becomes an alias.
+- A split creates new IDs and deprecates or narrows the original.
+- A move changes branch/area metadata but preserves ID and URL when practical.
+- Duplicate concepts are merged only after inbound edges and aliases are migrated.
